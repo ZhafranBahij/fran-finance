@@ -38,9 +38,6 @@ class ChartOfAccountResource extends Resource
                 TextInput::make('name')
                     ->label('Account Name')
                     ->maxLength(255),
-                TextInput::make('code')
-                    ->label('Account Code')
-                    ->maxLength(255),
                 Textarea::make('description')
                     ->label('Description')
                     ->rows(3),
