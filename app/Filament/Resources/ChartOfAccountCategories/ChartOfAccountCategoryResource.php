@@ -38,9 +38,6 @@ class ChartOfAccountCategoryResource extends Resource
                 TextInput::make('name')
                     ->required()
                     ->maxLength(255),
-                TextInput::make('code')
-                    ->required()
-                    ->maxLength(255),
                 Select::make('parent_id')
                     ->label('Parent Category')
                     ->relationship('parent', 'name')
