@@ -44,8 +44,8 @@ class ChartOfAccountResource extends Resource
                 Select::make('coa_category_id')
                     ->label('Category')
                     ->relationship('coaCategory', 'name')
-                    ->searchable()
-                    ->required(),
+                    ->required()
+                    ->searchable(),
             ]);
     }
 

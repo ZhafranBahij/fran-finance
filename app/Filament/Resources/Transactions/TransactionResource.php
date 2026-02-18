@@ -36,17 +36,13 @@ class TransactionResource extends Resource
     {
         return $schema
             ->components([
-                        TextInput::make('number_transaction')
-                            ->label('Transaction Number')
-                            ->required(),
-                        DatePicker::make('date')
-                            ->label('Transaction Date')
-                            ->required()
-                            ->default(now()),
-                        Textarea::make('description')
-                            ->label('Description')
-                            ->rows(3)
-                            ->columnSpanFull(),
+                DatePicker::make('date')
+                    ->label('Transaction Date')
+                    ->required()
+                    ->default(now()),
+                Textarea::make('description')
+                    ->label('Description')
+                    ->rows(3),
                         Repeater::make('transactionDetails')
                             ->relationship('transactionDetails')
                             ->label('Transaction Details')

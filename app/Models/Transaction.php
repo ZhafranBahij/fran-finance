@@ -40,6 +40,9 @@ class Transaction extends Model
             if (auth()->check() && !$model->updated_by_id) {
                 $model->updated_by_id = auth()->id();
             }
+            if (empty($model->number_transaction)) {
+                $model->number_transaction = static::generateTransactionNumber();
+            }
         });
 
         static::updating(function ($model) {
@@ -47,5 +50,21 @@ class Transaction extends Model
                 $model->updated_by_id = auth()->id();
             }
         });
+    }
+
+    public static function generateTransactionNumber()
+    {
+        $currentMonth = now()->format('Y-m');
+        $prefix = 'TR-' . $currentMonth . '-';
+        
+        // Count all records including soft deleted ones for current month
+        $count = static::withTrashed()
+            ->where('number_transaction', 'like', $prefix . '%')
+            ->count();
+
+        // Pad with 4 zeros to make 4-digit number
+        $nextNumber = str_pad($count + 1, 4, '0', STR_PAD_LEFT);
+
+        return $prefix . $nextNumber;
     }
 }
